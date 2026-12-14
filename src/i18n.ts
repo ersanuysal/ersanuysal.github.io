@@ -21,7 +21,7 @@ export const ui = {
     eyebrow: 'AI Strategy & Transformation · LC Waikiki · Istanbul',
     headline: 'Turning AI Strategy into Real Business Value.',
     intro:
-      "I'm Ersan Uysal, a computer engineer with 17+ years in technology. I lead AI transformation in e-commerce at LC Waikiki, and I build the solutions myself, from first prototype to production.",
+      "I'm Ersan Uysal. For more than six years I've worked on international e-commerce products at LC Waikiki. Over the last year and a half I've built my work around AI: five AI solutions I developed, including the award-winning Virtual Try-On, are now in production, and I took each one from idea to launch myself.",
     stats: [
       { value: '5', label: 'AI products I built or led, all in production' },
       { value: '2026', label: 'LC Waikiki internal award for the Virtual Try-On transformation' },
@@ -86,7 +86,7 @@ export const ui = {
     eyebrow: 'Yapay Zekâ Stratejisi ve Dönüşümü · LC Waikiki · İstanbul',
     headline: 'Yapay Zekâ Stratejisini Gerçek İş Değerine Dönüştürmek.',
     intro:
-      "Ben Ersan Uysal; teknolojide 17 yılı aşkın deneyime sahip bir bilgisayar mühendisiyim. LC Waikiki'de e-ticarette yapay zekâ dönüşümüne liderlik ediyorum ve çözümleri ilk prototipten canlıya kadar kendim geliştiriyorum.",
+      "Ben Ersan Uysal. 6 yılı aşkın süredir LC Waikiki'de uluslararası e-ticaret ürünleri üzerinde çalışıyorum. Son 1,5 yılda işimi yapay zekâ üzerine kurdum: ödüllü Virtual Try-On dahil geliştirdiğim beş AI çözümü bugün canlıda ve her birini fikirden yayına kadar kendim taşıdım.",
     stats: [
       { value: '5', label: 'geliştirdiğim veya yönettiğim, hepsi canlıda olan AI ürünü' },
       { value: '2026', label: 'Virtual Try-On dönüşümü için LC Waikiki kurum içi ödülü' },
