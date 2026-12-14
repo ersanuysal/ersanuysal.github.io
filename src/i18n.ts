@@ -108,7 +108,7 @@ export const ui = {
     tools: 'Claude · GPT · Nano Banana · Seedream · Eachlabs · Azure AI Foundry · Figma MCP · Node.js · n8n · Make.com',
     experienceTitle: 'Deneyim',
     journey:
-      "Kariyerime kurumsal sistemler ve entegrasyonlarla başladım; ardından Sidney'de kendi e-ticaret girişimimi kurdum. LC Waikiki'de 10'dan fazla ülkede pazaryeri entegrasyonlarına ve Kazakistan'daki ilk mobil uygulamanın lansmanına liderlik ettim. Bugün bu iş ve teknoloji birikimini, canlıya çıkan yapay zekâ çözümlerine dönüştürüyorum.",
+      "Kariyerime kurumsal sistemler ve entegrasyonlarla başladım; ardından Sidney'de kendi e-ticaret girişimimi kurdum. LC Waikiki'de 10'dan fazla ülkede pazaryeri entegrasyonlarına ve Kazakistan'daki ilk mobil uygulamanın lansmanına liderlik ettim. Bugün bu iş ve teknoloji birikimini, gerçek iş süreçlerinde çalışan yapay zekâ çözümlerine dönüştürüyorum.",
     experience: [
       { when: '2025 – bugün', role: 'Yapay Zekâ ve E-Ticaret Müşteri Deneyimi Strateji Yöneticisi', org: 'LC Waikiki · İstanbul' },
       { when: '2021 – 2026', role: 'Uluslararası E-Ticaret Ürün Yöneticisi', org: "LC Waikiki · 10'dan fazla ülkede pazaryeri entegrasyonları; 2025'ten itibaren AI rolüyle paralel" },
