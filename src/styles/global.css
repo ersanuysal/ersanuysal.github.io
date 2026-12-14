@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg: #F6F5F1; --ink: #16171A; --ink2: #3A3B3F; --muted: #626369; --line: #DEDCD5;
+  --card: #FFFFFF; --band: #EFEDE7; --slot: #E4E2DB; --accent: #2340B8; --onaccent: #FFFFFF;
+  --serif: 'Instrument Serif', Georgia, serif;
+  --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  --wrap: 1200px;
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --bg: #0F1012; --ink: #EDECE7; --ink2: #C9C8C2; --muted: #9C9B95; --line: #2A2B2E;
+  --card: #16171A; --band: #131416; --slot: #1E1F22; --accent: #8FA3FF; --onaccent: #0F1012;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.6; }
+a { color: inherit; text-decoration: none; }
+a:hover { opacity: .75; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; margin: 0; }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding-inline: 32px; }
+.mono { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.muted { color: var(--muted); }
+.accent { color: var(--accent); }
+.band { background: var(--band); }
+.rule { border-top: 1px solid var(--line); }
+.section { padding-block: 96px; }
+.section-title { font-size: clamp(40px, 5vw, 56px); line-height: 1; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 16px; top: 16px; z-index: 10; background: var(--card); padding: 8px 12px; }
+
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; min-height: 44px; border-radius: 999px; border: 1px solid var(--ink); font-weight: 500; font-size: 15px; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--onaccent); }
+.btn-quiet { border-color: var(--line); }
+
+.card { border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 24px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 48px; }
+
+.reveal { opacity: 0; transform: translateY(12px); transition: opacity .25s ease, transform .25s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+@media (max-width: 640px) {
+  .wrap { padding-inline: 20px; }
+  .section { padding-block: 64px; }
+}
+
+/* Case study prose (Markdown) */
+.prose { max-width: 720px; font-size: 18px; color: var(--ink2); }
+.prose h2 { color: var(--ink); font-size: 40px; line-height: 1.1; margin: 72px 0 20px; }
+.prose h2:first-child { margin-top: 0; }
+.prose h3 { color: var(--ink); font-family: var(--sans); font-weight: 600; font-size: 18px; letter-spacing: 0; margin: 32px 0 8px; }
+.prose p { margin: 0 0 16px; }
+.prose ul, .prose ol { margin: 0 0 16px; padding-left: 22px; }
+.prose li { margin-bottom: 8px; }
+.prose strong { color: var(--ink); font-weight: 600; }
+.prose .flow { border: 1px solid var(--line); border-radius: 16px; padding: 24px; background: var(--card); margin: 8px 0 24px; display: flex; flex-direction: column; gap: 20px; }
+.prose .flow-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 15px; color: var(--ink); }
+.prose .flow-row span.step { padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; }
+.prose .flow-row span.key { border: 2px solid var(--accent); font-weight: 600; }
+.prose .flow-row span.arrow { color: var(--muted); }
+.prose .flow .mono { display: block; margin-bottom: 10px; }
+.prose .note { padding: 20px 24px; border-radius: 12px; background: var(--band); font-size: 16px; }

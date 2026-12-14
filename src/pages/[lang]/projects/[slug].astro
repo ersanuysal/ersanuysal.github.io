@@ -1,0 +1,68 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { ui, type Lang } from '../../../i18n';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('projects');
+  return entries.map((entry) => {
+    const [lang, slug] = entry.id.split('/');
+    const siblings = entries
+      .filter((e) => e.id.startsWith(`${lang}/`))
+      .sort((a, b) => a.data.order - b.data.order);
+    const i = siblings.indexOf(entry);
+    const next = siblings[(i + 1) % siblings.length];
+    return { params: { lang, slug }, props: { entry, next, index: i + 1 } };
+  });
+}
+
+const { entry, next, index } = Astro.props;
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const { Content, headings } = await render(entry);
+const d = entry.data;
+const toc = headings.filter((h) => h.depth === 2);
+const nextSlug = next.id.split('/')[1];
+---
+<Base lang={lang} title={`${d.title} – Ersan Uysal`} description={d.description} path={`projects/${Astro.params.slug}/`} ogType="article">
+  <section class="wrap" style="padding-block: 56px 48px;">
+    <a href={`/${lang}/#projects`} class="muted" style="font-size: 15px;">← {t.allProjects}</a>
+    <p class="mono accent" style="margin: 48px 0 20px;">{t.caseStudy} {String(index).padStart(2, '0')} · {d.kicker}</p>
+    <h1 style="font-size: clamp(42px, 6vw, 80px); line-height: 1.02; letter-spacing: -.02em; max-width: 16ch;">{d.title}</h1>
+    <p style="margin: 32px 0 0; font-size: clamp(18px, 2vw, 21px); max-width: 38em; color: var(--ink2);">{d.summary}</p>
+    <dl style="margin: 48px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 24px; padding-top: 24px; border-top: 1px solid var(--line);">
+      <div><dt class="mono muted">{t.specRole}</dt><dd style="margin: 6px 0 0;">{d.role}</dd></div>
+      <div><dt class="mono muted">{t.specStatus}</dt><dd style="margin: 6px 0 0;">{d.status}</dd></div>
+      <div><dt class="mono muted">{t.specStack}</dt><dd style="margin: 6px 0 0;">{d.stack.join(', ')}</dd></div>
+      <div><dt class="mono muted">{d.award ? `${t.specYear} · ${t.specAward}` : t.specYear}</dt><dd style="margin: 6px 0 0;">{d.award ? `${d.year} · ${d.award}` : d.year}</dd></div>
+    </dl>
+  </section>
+
+  {d.gallery?.length ? (
+    <section class="wrap" aria-label="Gallery" style="padding-bottom: 80px;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px;">
+        {d.gallery.map((g) => (
+          <figure style="margin: 0;"><img src={g.src} alt={g.alt} loading="lazy" style="border-radius: 16px; width: 100%;" /><figcaption class="mono muted" style="margin-top: 10px;">{g.caption}</figcaption></figure>
+        ))}
+      </div>
+    </section>
+  ) : null}
+
+  <div class="wrap" style="display: flex; flex-wrap: wrap; gap: 64px; padding-bottom: 112px;">
+    <nav aria-label="On this page" class="muted" style="flex: 1 1 200px; font-size: 15px;">
+      <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; position: sticky; top: 24px;">
+        {toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+      </ol>
+    </nav>
+    <article class="prose" style="flex: 999 1 600px; min-width: 0;">
+      <Content />
+    </article>
+  </div>
+
+  <section class="rule">
+    <div class="wrap" style="padding-block: 48px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;">
+      <p class="mono muted" style="margin: 0;">{t.next}</p>
+      <a href={`/${lang}/projects/${nextSlug}/`} style="font-family: var(--serif); font-size: clamp(26px, 3vw, 32px);">{next.data.title} →</a>
+    </div>
+  </section>
+</Base>

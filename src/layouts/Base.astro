@@ -1,0 +1,112 @@
+---
+import '../styles/global.css';
+import { ui, site, langs, cvFiles, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  path: string; // path after the language prefix, e.g. '' or 'projects/vto/'
+  ogType?: 'website' | 'article';
+}
+const { lang, title, description, path, ogType = 'website' } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'en' ? 'tr' : 'en';
+const url = (l: Lang) => new URL(`/${l}/${path}`, Astro.site).href;
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: lang === 'en' ? 'AI & E-Commerce CX Strategy Manager' : 'Yapay Zekâ ve E-Ticaret Müşteri Deneyimi Strateji Yöneticisi',
+  worksFor: { '@type': 'Organization', name: 'LC Waikiki' },
+  url: url(lang),
+  sameAs: [site.linkedin, site.github].filter(Boolean),
+  knowsAbout: ['Generative AI', 'Large Language Models', 'Agentic AI', 'Virtual Try-On', 'AI Strategy', 'E-commerce'],
+};
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={url(lang)} />
+  {langs.map((l) => <link rel="alternate" hreflang={l} href={url(l)} />)}
+  <link rel="alternate" hreflang="x-default" href={url('en')} />
+  <meta property="og:type" content={ogType} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={url(lang)} />
+  <meta property="og:image" content={new URL('/og.png', Astro.site).href} />
+  <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'tr_TR'} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
+  <script is:inline>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">{t.skip}</a>
+  <header class="rule" style="border-top: 0; border-bottom: 1px solid var(--line);">
+    <div class="wrap" style="padding-block: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 32px;">
+      <a href={`/${lang}/`} style="font-weight: 600; letter-spacing: -.01em;">{site.name}</a>
+      <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 15px; flex: 1;" class="muted">
+        <a href={`/${lang}/#projects`}>{t.nav.projects}</a>
+        <a href={`/${lang}/#capabilities`}>{t.nav.capabilities}</a>
+        <a href={`/${lang}/#experience`}>{t.nav.experience}</a>
+        <a href={`/${lang}/#contact`}>{t.nav.contact}</a>
+      </nav>
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <div class="mono" style="display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden;">
+          {langs.map((l) => (
+            <a href={`/${l}/${path}`} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}
+               style={l === lang ? 'padding: 10px 12px; background: var(--ink); color: var(--bg);' : 'padding: 10px 12px; color: var(--muted);'}>{l.toUpperCase()}</a>
+          ))}
+        </div>
+        <button id="theme" type="button" aria-label={t.themeLabel} style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; display: grid; place-items: center;">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <a class="btn btn-primary" href={cvFiles[lang]} download>{t.cv}</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <slot />
+  </main>
+
+  <footer class="rule">
+    <div class="wrap muted" style="padding-block: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px;">
+      <span>© {new Date().getFullYear()} {site.name}</span>
+      <span>{t.footer}</span>
+    </div>
+  </footer>
+
+  <script is:inline>
+    (function () {
+      var b = document.getElementById('theme');
+      if (b) b.addEventListener('click', function () {
+        var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem('theme', next); } catch (e) {}
+      });
+      var els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in'); }); return; }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      els.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+  <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</body>
+</html>

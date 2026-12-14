@@ -1,0 +1,18 @@
+---
+// The site root sends visitors to their language: Turkish browsers to /tr/, everyone else to /en/.
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ersan Uysal – AI Strategy & Transformation</title>
+  <link rel="canonical" href="https://ersanuysal.pages.dev/en/" />
+  <meta http-equiv="refresh" content="0; url=/en/" />
+  <script is:inline>
+    var l = (navigator.language || '').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en';
+    location.replace('/' + l + '/');
+  </script>
+</head>
+<body><a href="/en/">English</a> · <a href="/tr/">Türkçe</a></body>
+</html>

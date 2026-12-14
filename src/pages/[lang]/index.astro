@@ -1,0 +1,153 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { ui, site, langs, cvFiles, type Lang } from '../../i18n';
+
+export function getStaticPaths() {
+  return langs.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const all = (await getCollection('projects', (e) => e.id.startsWith(`${lang}/`))).sort((a, b) => a.data.order - b.data.order);
+const slug = (id: string) => id.split('/')[1];
+const featured = all.find((p) => p.data.featured) ?? all[0];
+const rest = all.filter((p) => p !== featured);
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<Base lang={lang} title={t.metaTitle} description={t.metaDescription} path="">
+  <section class="wrap" style="padding-block: 104px 88px;">
+    <p class="mono muted" style="margin: 0 0 28px;">{t.eyebrow}</p>
+    <h1 style="font-size: clamp(46px, 7vw, 96px); line-height: 1; letter-spacing: -.02em; max-width: 14ch;">{t.headline}</h1>
+    <p style="margin: 36px 0 0; font-size: clamp(18px, 2vw, 21px); line-height: 1.5; max-width: 40em; color: var(--ink2);">{t.intro}</p>
+    <dl style="margin: 56px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 0 24px; border-top: 1px solid var(--line);">
+      {t.stats.map((s) => (
+        <div style="padding-top: 24px;">
+          <dt style="font-family: var(--serif); font-size: 44px; line-height: 1;">{s.value}</dt>
+          <dd class="muted" style="margin: 8px 0 0; font-size: 15px;">{s.label}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="wrap reveal" aria-labelledby="featured" style="padding-bottom: 112px;">
+    <div class="card" style="display: flex; flex-wrap: wrap; overflow: hidden; border-radius: 20px;">
+      <div style="flex: 1 1 480px; min-width: 0; background: var(--band); padding: 40px; display: flex; flex-direction: column; justify-content: center; gap: 28px;">
+        {featured.data.gallery?.length ? (
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
+            {featured.data.gallery.slice(0, 2).map((g) => (
+              <figure style="margin: 0;"><img src={g.src} alt={g.alt} loading="lazy" style="border-radius: 12px; aspect-ratio: 3 / 4; object-fit: cover; width: 100%;" /><figcaption class="mono muted" style="margin-top: 8px;">{g.caption}</figcaption></figure>
+            ))}
+          </div>
+        ) : (
+          <>
+            <div>
+              <p class="mono muted" style="margin: 0 0 12px;">{lang === 'en' ? 'Before' : 'Önce'}</p>
+              <p style="margin: 0; font-size: 15px;">{lang === 'en' ? 'Product shipped to studio → model, crew, studio shoot → image' : 'Ürün stüdyoya → manken, ekip, stüdyo çekimi → görsel'}</p>
+            </div>
+            <div style="border-top: 1px solid var(--line); padding-top: 28px;">
+              <p class="mono accent" style="margin: 0 0 12px;">{lang === 'en' ? 'After' : 'Sonra'}</p>
+              <p style="margin: 0; font-family: var(--serif); font-size: clamp(26px, 3vw, 34px); line-height: 1.15;">{lang === 'en' ? 'Product photo → AI generation → quality check → image' : 'Ürün görseli → AI üretimi → kalite kontrolü → görsel'}</p>
+            </div>
+          </>
+        )}
+      </div>
+      <div style="flex: 1 1 420px; min-width: 0; padding: 48px 40px; display: flex; flex-direction: column; gap: 20px;">
+        <p class="mono accent" style="margin: 0;">{t.featuredLabel}</p>
+        <h2 id="featured" style="font-size: clamp(34px, 4vw, 44px); line-height: 1.05;">{featured.data.title}</h2>
+        <p style="margin: 0; color: var(--ink2);">{featured.data.summary}</p>
+        <dl style="margin: 8px 0 0; display: grid; grid-template-columns: 120px 1fr; gap: 10px 16px; font-size: 15px; border-top: 1px solid var(--line); padding-top: 20px;">
+          <dt class="mono muted">{t.specRole}</dt><dd style="margin: 0;">{featured.data.role}</dd>
+          <dt class="mono muted">{t.specStack}</dt><dd style="margin: 0;">{featured.data.stack.join(' · ')}</dd>
+          {featured.data.outcome && <><dt class="mono muted">{t.specOutcome}</dt><dd style="margin: 0;">{featured.data.outcome}</dd></>}
+          {featured.data.award && <><dt class="mono muted">{t.specAward}</dt><dd style="margin: 0;">{featured.data.award}, {featured.data.year}</dd></>}
+        </dl>
+        <a class="btn" href={`/${lang}/projects/${slug(featured.id)}/`} style="margin-top: auto; align-self: flex-start;">{t.readCase} →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="rule" aria-labelledby="projects-h">
+    <div class="wrap section">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 48px;">
+        <h2 id="projects-h" class="section-title">{t.projectsTitle}</h2>
+        <p class="muted" style="margin: 0; max-width: 34em;">{t.projectsIntro}</p>
+      </div>
+      <div class="grid-2">
+        {rest.map((p) => (
+          <a class="card reveal" href={`/${lang}/projects/${slug(p.id)}/`} style="display: flex; flex-direction: column; gap: 16px; padding: 32px; min-height: 300px;">
+            <div style="display: flex; justify-content: space-between; gap: 12px;"><span class="mono muted">{pad(p.data.order)}</span><span class="mono accent">{p.data.status}</span></div>
+            <h3 style="font-size: 32px; line-height: 1.1;">{p.data.title}</h3>
+            <p style="margin: 0; color: var(--ink2); font-size: 16px;">{p.data.summary}</p>
+            <p class="muted" style="margin: auto 0 0; font-family: var(--mono); font-size: 12px; letter-spacing: .02em;">{p.data.stack.join(' · ')}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="capabilities" class="rule band" aria-labelledby="cap-h">
+    <div class="wrap section">
+      <h2 id="cap-h" class="section-title" style="margin-bottom: 48px;">{t.capabilitiesTitle}</h2>
+      <div class="grid-3">
+        {t.capabilities.map((c) => (
+          <div>
+            <p class="mono accent" style="margin: 0 0 16px;">{c.title}</p>
+            <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px;">
+              {c.items.map((i) => <li>{i}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p class="muted" style="margin: 56px 0 0; padding-top: 24px; border-top: 1px solid var(--line); font-size: 15px;"><span class="mono" style="color: var(--ink); margin-right: 12px;">{t.toolsLabel}</span>{t.tools}</p>
+    </div>
+  </section>
+
+  <section id="experience" class="rule" aria-labelledby="exp-h">
+    <div class="wrap section" style="display: flex; flex-wrap: wrap; gap: 48px;">
+      <h2 id="exp-h" class="section-title" style="flex: 1 1 260px;">{t.experienceTitle}</h2>
+      <div style="flex: 999 1 600px; min-width: 0;">
+        <ol style="margin: 0; padding: 0; list-style: none;">
+          {t.experience.map((e) => (
+            <li style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 24px 0; border-top: 1px solid var(--line);">
+              <span class="mono muted" style="padding-top: 4px; flex: 0 0 160px;">{e.when}</span>
+              <div style="flex: 1 1 320px; min-width: 0;"><p style="margin: 0; font-weight: 600;">{e.role}</p><p class="muted" style="margin: 4px 0 0;">{e.org}</p></div>
+            </li>
+          ))}
+        </ol>
+        <p class="mono accent" style="margin: 48px 0 16px;">{t.educationTitle}</p>
+        <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; color: var(--ink2);">
+          {t.education.map((e) => <li>{e}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="rule band" aria-labelledby="rec-h">
+    <div class="wrap section">
+      <h2 id="rec-h" class="section-title" style="margin-bottom: 48px;">{t.recognitionTitle}</h2>
+      <div class="grid-2">
+        {t.recognition.map((r) => (
+          <div class="card reveal" style="padding: 32px;">
+            <p class="mono accent" style="margin: 0;">{r.label}</p>
+            <p style="margin: 12px 0 8px; font-family: var(--serif); font-size: 30px; line-height: 1.1;">{r.title}</p>
+            <p style="margin: 0; color: var(--ink2);">{r.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="rule" aria-labelledby="contact-h">
+    <div class="wrap" style="padding-block: 112px;">
+      <h2 id="contact-h" style="font-size: clamp(42px, 6vw, 80px); line-height: 1; max-width: 16ch;">{t.contactTitle}</h2>
+      <div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 12px;">
+        <a class="btn btn-primary" href={`mailto:${site.email}`}>{site.email}</a>
+        <a class="btn" href={site.linkedin} rel="me noopener" target="_blank">LinkedIn</a>
+        {site.github && <a class="btn" href={site.github} rel="me noopener" target="_blank">GitHub</a>}
+        <a class="btn btn-quiet" href={cvFiles.en} download>{t.cvEn}</a>
+        <a class="btn btn-quiet" href={cvFiles.tr} download>{t.cvTr}</a>
+      </div>
+    </div>
+  </section>
+</Base>

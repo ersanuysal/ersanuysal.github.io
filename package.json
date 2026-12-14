@@ -1,0 +1,19 @@
+{
+  "name": "ersan-uysal-portfolio",
+  "version": "1.0.0",
+  "description": "Ersan Uysal \u2013 AI portfolio (Astro)",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.1"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  }
+}
