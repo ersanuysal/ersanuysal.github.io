@@ -70,3 +70,12 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -.01em
 .prose .flow-row span.arrow { color: var(--muted); }
 .prose .flow .mono { display: block; margin-bottom: 10px; }
 .prose .note { padding: 20px 24px; border-radius: 12px; background: var(--band); font-size: 16px; }
+
+/* Project illustrations (inline SVG, follow light/dark theme) */
+.viz { display: block; width: 100%; height: auto; }
+.viz text { font-family: var(--sans); }
+.viz .t-ink { fill: var(--ink); } .viz .t-muted { fill: var(--muted); } .viz .t-accent { fill: var(--accent); }
+.viz .s-line { stroke: var(--line); fill: none; } .viz .s-ink { stroke: var(--muted); fill: none; } .viz .s-acc { stroke: var(--accent); fill: none; }
+.viz .f-card { fill: var(--card); } .viz .f-band { fill: var(--band); } .viz .f-slot { fill: var(--slot); }
+.viz .f-acc { fill: var(--accent); } .viz .f-acc-soft { fill: var(--accent); fill-opacity: .12; }
+.viz .f-line { fill: var(--line); } .viz .f-muted { fill: var(--muted); }

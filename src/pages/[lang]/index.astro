@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { ui, site, langs, cvFiles, type Lang } from '../../i18n';
+import ProjectVisual from '../../components/ProjectVisual.astro';
 
 export function getStaticPaths() {
   return langs.map((lang) => ({ params: { lang } }));
@@ -40,16 +41,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
             ))}
           </div>
         ) : (
-          <>
-            <div>
-              <p class="mono muted" style="margin: 0 0 12px;">{lang === 'en' ? 'Before' : 'Önce'}</p>
-              <p style="margin: 0; font-size: 15px;">{lang === 'en' ? 'Product shipped to studio → model, crew, studio shoot → image' : 'Ürün stüdyoya → manken, ekip, stüdyo çekimi → görsel'}</p>
-            </div>
-            <div style="border-top: 1px solid var(--line); padding-top: 28px;">
-              <p class="mono accent" style="margin: 0 0 12px;">{lang === 'en' ? 'After' : 'Sonra'}</p>
-              <p style="margin: 0; font-family: var(--serif); font-size: clamp(26px, 3vw, 34px); line-height: 1.15;">{lang === 'en' ? 'Product photo → AI generation → quality check → image' : 'Ürün görseli → AI üretimi → kalite kontrolü → görsel'}</p>
-            </div>
-          </>
+          <ProjectVisual slug={slug(featured.id)} lang={lang} />
         )}
       </div>
       <div style="flex: 1 1 420px; min-width: 0; padding: 48px 40px; display: flex; flex-direction: column; gap: 20px;">
@@ -76,6 +68,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <div class="grid-2">
         {rest.map((p) => (
           <a class="card reveal" href={`/${lang}/projects/${slug(p.id)}/`} style="display: flex; flex-direction: column; gap: 16px; padding: 32px; min-height: 300px;">
+            <div style="margin: -32px -32px 8px; padding: 20px 24px; background: var(--band); border-radius: 16px 16px 0 0; border-bottom: 1px solid var(--line);"><ProjectVisual slug={slug(p.id)} lang={lang} /></div>
             <div style="display: flex; justify-content: space-between; gap: 12px;"><span class="mono muted">{pad(p.data.order)}</span><span class="mono accent">{p.data.status}</span></div>
             <h3 style="font-size: 32px; line-height: 1.1;">{p.data.title}</h3>
             <p style="margin: 0; color: var(--ink2); font-size: 16px;">{p.data.summary}</p>

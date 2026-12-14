@@ -1,0 +1,176 @@
+---
+// Illustrative drawings for each project. They explain the idea; they are not screenshots or real outputs.
+import type { Lang } from '../i18n';
+interface Props { slug: string; lang: Lang; }
+const { slug, lang } = Astro.props;
+const L = {
+  en: {
+    product: 'Product photo', onModel: 'On-model image', qc: 'Quality check', models: 'Nano Banana · Seedream',
+    env: 'Reference environment', poses: 'Reference poses', trigger: 'Product set', loop: 'For each product', gen: 'Nano Banana · Eachlabs', bulk: 'Style shoot, in bulk',
+    request: 'Request', requestText: 'Product listing page, mobile, empty and loaded states', claude: 'Claude', gpt: 'GPT', judge: 'AI reviewer', cost: 'Cost per design', figma: 'Built in Figma via MCP',
+    freeText: 'Plain-language request', decide: 'Existing or new event?', validate: 'GA4 limits + standard', spec: 'Draft spec', approve: 'Approval', it: 'IT',
+    journey: ['Search', 'Filter', 'Listing', 'Product detail', 'Size & stock'], themes: 'Availability themes per journey step', illustrative: 'Illustrative, not real data', quotes: 'Customer quotes',
+    checkout: 'Checkout', elsewhere: 'Elsewhere on site', diff: 'Difference', hash: 'SHA-256 fingerprint', same: 'Unchanged',
+  },
+  tr: {
+    product: 'Ürün fotoğrafı', onModel: 'Model üzerinde görsel', qc: 'Kalite kontrolü', models: 'Nano Banana · Seedream',
+    env: 'Referans ortam', poses: 'Referans pozlar', trigger: 'Ürün grubu', loop: 'Her ürün için', gen: 'Nano Banana · Eachlabs', bulk: 'Toplu stil çekimi',
+    request: 'Talep', requestText: 'Ürün listeleme sayfası, mobil, boş ve dolu durumlar', claude: 'Claude', gpt: 'GPT', judge: 'AI değerlendirici', cost: 'Tasarım başına maliyet', figma: 'Figma MCP ile Figma’da kuruldu',
+    freeText: 'Serbest metinle talep', decide: 'Mevcut mu, yeni mi?', validate: 'GA4 limitleri + standart', spec: 'Taslak şartname', approve: 'Onay', it: 'IT',
+    journey: ['Arama', 'Filtre', 'Listeleme', 'Ürün detay', 'Beden ve stok'], themes: 'Yolculuk adımına göre bulunurluk temaları', illustrative: 'Temsilîdir, gerçek veri değildir', quotes: 'Müşteri ifadeleri',
+    checkout: 'Ödeme adımı', elsewhere: 'Sitenin diğer yerleri', diff: 'Fark', hash: 'SHA-256 parmak izi', same: 'Değişmedi',
+  },
+}[lang];
+const id = `m-${slug}`;
+---
+{slug === 'virtual-try-on' && (
+  <svg class="viz" viewBox="0 0 800 420" role="img" aria-label={`${L.product} → ${L.onModel}`}>
+    <defs><marker id={id} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="f-muted"/></marker></defs>
+    <rect x="40" y="50" width="220" height="290" rx="16" class="f-slot"/>
+    <path d="M110 120 L135 105 Q150 125 165 125 Q180 125 195 105 L220 120 L205 165 L190 158 L190 270 L130 270 L130 158 L115 165 Z" class="f-card s-ink" stroke-width="2" transform="translate(-15 0)"/>
+    <text x="150" y="375" text-anchor="middle" font-size="15" class="t-muted">{L.product}</text>
+    <path d="M280 195 H355" class="s-ink" stroke-width="2" marker-end={`url(#${id})`}/>
+    <rect x="360" y="165" width="200" height="60" rx="30" class="f-acc-soft s-acc" stroke-width="2"/>
+    <text x="460" y="201" text-anchor="middle" font-size="15" font-weight="600" class="t-ink">{L.models}</text>
+    <path d="M565 195 H600" class="s-ink" stroke-width="2" marker-end={`url(#${id})`}/>
+    <rect x="605" y="30" width="170" height="330" rx="16" class="f-slot"/>
+    <circle cx="690" cy="85" r="24" class="f-card s-ink" stroke-width="2"/>
+    <path d="M650 125 Q690 110 730 125 L740 230 L725 232 L722 175 L718 255 L662 255 L658 175 L655 232 L640 230 Z" class="f-acc-soft s-acc" stroke-width="2"/>
+    <path d="M664 255 L670 335 M716 255 L710 335" class="s-ink" stroke-width="2"/>
+    <text x="690" y="395" text-anchor="middle" font-size="15" class="t-muted">{L.onModel}</text>
+    <circle cx="755" cy="55" r="14" class="f-acc"/>
+    <path d="M748 55 l5 5 l9 -10" stroke="var(--onaccent)" stroke-width="2.5" fill="none"/>
+    <text x="460" y="255" text-anchor="middle" font-size="13" class="t-muted">{L.qc} ✓</text>
+  </svg>
+)}
+
+{slug === 'batch-style-shoots' && (
+  <svg class="viz" viewBox="0 0 800 420" role="img" aria-label={`${L.env} + ${L.poses} → n8n → ${L.bulk}`}>
+    <defs><marker id={id} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="f-muted"/></marker></defs>
+    <rect x="30" y="40" width="200" height="140" rx="14" class="f-slot"/>
+    <path d="M30 140 H230" class="s-line" stroke-width="2"/>
+    <rect x="60" y="70" width="50" height="60" rx="4" class="f-card"/><rect x="150" y="60" width="55" height="80" rx="4" class="f-card"/>
+    <text x="130" y="205" text-anchor="middle" font-size="14" class="t-muted">{L.env}</text>
+    <rect x="30" y="230" width="200" height="130" rx="14" class="f-slot"/>
+    {[70, 130, 190].map((x, i) => (
+      <g class="s-ink" stroke-width="2.5" stroke-linecap="round">
+        <circle cx={x} cy="265" r="10" class="f-card"/>
+        <path d={`M${x} 275 V310 M${x} 285 L${x - 16} ${i === 1 ? 270 : 300} M${x} 285 L${x + 16} ${i === 2 ? 270 : 300} M${x} 310 L${x - 12} 340 M${x} 310 L${x + 12} 340`}/>
+      </g>
+    ))}
+    <text x="130" y="385" text-anchor="middle" font-size="14" class="t-muted">{L.poses}</text>
+    <path d="M240 200 H270" class="s-ink" stroke-width="2" marker-end={`url(#${id})`}/>
+    <rect x="275" y="95" width="230" height="210" rx="16" class="f-band s-line" stroke-width="1.5"/>
+    <text x="295" y="125" font-size="13" font-weight="600" class="t-muted">n8n</text>
+    <rect x="295" y="140" width="190" height="38" rx="10" class="f-card s-line" stroke-width="1.5"/><text x="390" y="164" text-anchor="middle" font-size="14" class="t-ink">{L.trigger}</text>
+    <rect x="295" y="192" width="190" height="38" rx="10" class="f-card s-line" stroke-width="1.5"/><text x="390" y="216" text-anchor="middle" font-size="14" class="t-ink">{L.loop}</text>
+    <rect x="295" y="244" width="190" height="42" rx="10" class="f-acc-soft s-acc" stroke-width="2"/><text x="390" y="270" text-anchor="middle" font-size="13" font-weight="600" class="t-ink">{L.gen}</text>
+    <path d="M515 200 H545" class="s-ink" stroke-width="2" marker-end={`url(#${id})`}/>
+    {[0, 1, 2].map((r) => [0, 1].map((c) => (
+      <g transform={`translate(${555 + c * 112} ${50 + r * 108})`}>
+        <rect width="100" height="96" rx="10" class="f-slot"/>
+        <path d="M0 70 H100" class="s-line" stroke-width="1.5"/>
+        <circle cx="50" cy="28" r="9" class="f-card s-ink" stroke-width="1.5"/>
+        <path d="M38 42 Q50 36 62 42 L64 78 L36 78 Z" class="f-acc-soft s-acc" stroke-width="1.5"/>
+      </g>
+    )))}
+    <text x="661" y="400" text-anchor="middle" font-size="14" class="t-muted">{L.bulk}</text>
+  </svg>
+)}
+
+{slug === 'ai-ui-design-studio' && (
+  <svg class="viz" viewBox="0 0 800 420" role="img" aria-label={`${L.request} → ${L.claude} / ${L.gpt}`}>
+    <rect x="20" y="20" width="760" height="380" rx="18" class="f-band s-line" stroke-width="1.5"/>
+    <rect x="44" y="48" width="220" height="250" rx="12" class="f-card s-line" stroke-width="1.5"/>
+    <text x="62" y="78" font-size="13" font-weight="600" class="t-muted">{L.request}</text>
+    <foreignObject x="60" y="90" width="190" height="90"><p xmlns="http://www.w3.org/1999/xhtml" style="margin:0;font:14px/1.45 var(--sans);color:var(--ink)">{L.requestText}</p></foreignObject>
+    <rect x="62" y="200" width="70" height="26" rx="13" class="f-slot"/><rect x="140" y="200" width="56" height="26" rx="13" class="f-slot"/><rect x="62" y="234" width="90" height="26" rx="13" class="f-slot"/>
+    {[{ x: 290, label: L.claude, acc: true }, { x: 530, label: L.gpt, acc: false }].map((m) => (
+      <g>
+        <rect x={m.x} y="48" width="226" height="250" rx="12" class={m.acc ? 'f-card s-acc' : 'f-card s-line'} stroke-width={m.acc ? 2 : 1.5}/>
+        <text x={m.x + 18} y="78" font-size="13" font-weight="600" class={m.acc ? 't-accent' : 't-muted'}>{m.label}</text>
+        <rect x={m.x + 63} y="92" width="100" height="190" rx="12" class="f-slot"/>
+        <rect x={m.x + 71} y="104" width="84" height="12" rx="4" class="f-line"/>
+        {[0, 1, 2, 3].map((i) => <rect x={m.x + 71 + (i % 2) * 44} y={124 + Math.floor(i / 2) * 64} width="40" height="56" rx="6" class="f-card"/>)}
+        <rect x={m.x + 71} y="256" width="84" height="16" rx="8" class={m.acc ? 'f-acc' : 'f-line'}/>
+      </g>
+    ))}
+    <rect x="44" y="318" width="712" height="56" rx="12" class="f-card s-line" stroke-width="1.5"/>
+    <text x="64" y="351" font-size="14" class="t-ink">{L.judge} · {L.cost}</text>
+    <rect x="560" y="336" width="160" height="10" rx="5" class="f-acc"/><rect x="560" y="352" width="110" height="10" rx="5" class="f-line"/>
+    <text x="756" y="40" text-anchor="end" font-size="12" class="t-muted">{L.figma}</text>
+  </svg>
+)}
+
+{slug === 'ga4-event-governance' && (
+  <svg class="viz" viewBox="0 0 800 230" role="img" aria-label={`${L.freeText} → Claude → ${L.validate} → ${L.spec} → ${L.approve} → ${L.it}`}>
+    <defs><marker id={id} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="f-muted"/></marker></defs>
+    <path d="M30 70 h170 a14 14 0 0 1 14 14 v62 a14 14 0 0 1 -14 14 h-110 l-30 24 v-24 h-30 a14 14 0 0 1 -14 -14 v-62 a14 14 0 0 1 14 -14z" class="f-card s-line" stroke-width="1.5"/>
+    <rect x="44" y="92" width="140" height="8" rx="4" class="f-line"/><rect x="44" y="110" width="110" height="8" rx="4" class="f-line"/><rect x="44" y="128" width="125" height="8" rx="4" class="f-line"/>
+    <text x="115" y="208" text-anchor="middle" font-size="13" class="t-muted">{L.freeText}</text>
+    <path d="M222 115 H252" class="s-ink" stroke-width="2" marker-end={`url(#${id})`}/>
+    <rect x="258" y="70" width="150" height="90" rx="14" class="f-acc-soft s-acc" stroke-width="2"/>
+    <text x="333" y="108" text-anchor="middle" font-size="16" font-weight="600" class="t-ink">Claude</text>
+    <text x="333" y="132" text-anchor="middle" font-size="12" class="t-muted">{L.decide}</text>
+    <path d="M412 115 H440" class="s-ink" stroke-width="2" marker-end={`url(#${id})`}/>
+    <path d="M490 70 L530 84 V118 Q530 148 490 162 Q450 148 450 118 V84 Z" class="f-card s-ink" stroke-width="2"/>
+    <path d="M474 114 l11 11 l21 -23" class="s-acc" stroke-width="3"/>
+    <text x="490" y="50" text-anchor="middle" font-size="12" class="t-muted">{L.validate}</text>
+    <path d="M538 115 H566" class="s-ink" stroke-width="2" marker-end={`url(#${id})`}/>
+    <rect x="572" y="72" width="70" height="86" rx="8" class="f-card s-ink" stroke-width="2"/>
+    {[0, 1, 2, 3].map((r) => <path d={`M572 ${92 + r * 17} H642`} class="s-line" stroke-width="1.5"/>)}
+    <path d="M598 72 V158" class="s-line" stroke-width="1.5"/>
+    <text x="607" y="190" text-anchor="middle" font-size="12" class="t-muted">{L.spec}</text>
+    <path d="M646 115 H672" class="s-ink" stroke-width="2" marker-end={`url(#${id})`}/>
+    <circle cx="700" cy="115" r="22" class="f-acc"/>
+    <path d="M690 115 l7 7 l13 -14" stroke="var(--onaccent)" stroke-width="3" fill="none"/>
+    <text x="700" y="160" text-anchor="middle" font-size="12" class="t-muted">{L.approve}</text>
+    <path d="M724 115 H744" class="s-ink" stroke-width="2" marker-end={`url(#${id})`}/>
+    <rect x="748" y="95" width="40" height="40" rx="8" class="f-card s-ink" stroke-width="2"/>
+    <text x="768" y="120" text-anchor="middle" font-size="12" font-weight="600" class="t-ink">{L.it}</text>
+  </svg>
+)}
+
+{slug === 'ces-feedback-analysis' && (
+  <svg class="viz" viewBox="0 0 800 360" role="img" aria-label={L.themes}>
+    <text x="30" y="40" font-size="14" font-weight="600" class="t-ink">{L.themes}</text>
+    <path d="M60 170 H740" class="s-line" stroke-width="3"/>
+    {L.journey.map((step, i) => {
+      const x = 80 + i * 160;
+      const sizes = [[10, 6], [7, 12, 5], [9, 7], [14, 6, 8], [8, 11]][i];
+      return (
+        <g>
+          <circle cx={x} cy="170" r="10" class="f-card s-acc" stroke-width="3"/>
+          <text x={x} y="210" text-anchor="middle" font-size="14" class="t-ink">{step}</text>
+          {sizes.map((r, j) => <circle cx={x - 18 + j * 18} cy={120 - (j % 2) * 18} r={r} class={j === 0 ? 'f-acc' : 'f-acc-soft'}/>)}
+        </g>
+      );
+    })}
+    <rect x="30" y="245" width="740" height="70" rx="12" class="f-band"/>
+    <text x="50" y="273" font-size="13" font-weight="600" class="t-muted">{L.quotes}</text>
+    <rect x="50" y="285" width="280" height="8" rx="4" class="f-line"/><rect x="350" y="285" width="200" height="8" rx="4" class="f-line"/><rect x="570" y="285" width="180" height="8" rx="4" class="f-line"/>
+    <text x="770" y="345" text-anchor="end" font-size="12" class="t-muted">{L.illustrative}</text>
+  </svg>
+)}
+
+{slug === 'contract-text-monitoring' && (
+  <svg class="viz" viewBox="0 0 800 380" role="img" aria-label={`${L.checkout} / ${L.elsewhere}: ${L.diff}, ${L.hash}`}>
+    {[{ x: 60, title: L.checkout, diffRows: [3, 7] }, { x: 430, title: L.elsewhere, diffRows: [3, 7] }].map((d) => (
+      <g>
+        <text x={d.x} y="40" font-size="14" font-weight="600" class="t-ink">{d.title}</text>
+        <rect x={d.x} y="55" width="310" height="230" rx="12" class="f-card s-line" stroke-width="1.5"/>
+        {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((r) => (
+          <g>
+            {d.diffRows.includes(r) && <rect x={d.x + 10} y={70 + r * 23} width="290" height="18" rx="4" class="f-acc-soft"/>}
+            <rect x={d.x + 20} y={76 + r * 23} width={[250, 220, 260, 190, 240, 210, 255, 170, 230][r]} height="7" rx="3.5" class={d.diffRows.includes(r) ? 'f-acc' : 'f-line'}/>
+          </g>
+        ))}
+        <rect x={d.x} y="305" width="310" height="44" rx="22" class="f-band s-line" stroke-width="1.5"/>
+        <text x={d.x + 22} y="332" font-size="13" class="t-muted">{L.hash}</text>
+        <text x={d.x + 288} y="332" text-anchor="end" font-size="13" font-family="var(--mono)" class="t-ink">{d.x === 60 ? '9f2c…e41a' : '9f2c…b7d0'}</text>
+      </g>
+    ))}
+    <path d="M375 152 H425" class="s-acc" stroke-width="2" stroke-dasharray="5 5"/>
+    <text x="400" y="140" text-anchor="middle" font-size="12" class="t-accent">{L.diff}</text>
+  </svg>
+)}

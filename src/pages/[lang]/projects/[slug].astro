@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import { ui, type Lang } from '../../../i18n';
+import ProjectVisual from '../../../components/ProjectVisual.astro';
 
 export async function getStaticPaths() {
   const entries = await getCollection('projects');
@@ -36,6 +37,13 @@ const nextSlug = next.id.split('/')[1];
       <div><dt class="mono muted">{t.specStack}</dt><dd style="margin: 6px 0 0;">{d.stack.join(', ')}</dd></div>
       <div><dt class="mono muted">{d.award ? `${t.specYear} · ${t.specAward}` : t.specYear}</dt><dd style="margin: 6px 0 0;">{d.award ? `${d.year} · ${d.award}` : d.year}</dd></div>
     </dl>
+  </section>
+
+  <section class="wrap" style="padding-bottom: 72px;">
+    <figure class="card" style="margin: 0; padding: clamp(16px, 3vw, 40px); background: var(--card);">
+      <ProjectVisual slug={Astro.params.slug} lang={lang} />
+      <figcaption class="muted" style="margin-top: 16px; font-size: 13px;">{t.illustration}</figcaption>
+    </figure>
   </section>
 
   {d.gallery?.length ? (
