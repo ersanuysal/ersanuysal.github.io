@@ -40,6 +40,8 @@ export const ui = {
     toolsLabel: 'Tools',
     tools: 'Claude · GPT · Nano Banana · Seedream · Eachlabs · Azure AI Foundry · Figma MCP · Node.js · n8n · Make.com',
     experienceTitle: 'Experience',
+    journey:
+      "I started my career in enterprise systems and integrations, then co-founded my own e-commerce venture in Sydney. At LC Waikiki I led marketplace integrations in more than 10 countries and the launch of the company's first mobile app in Kazakhstan. Today I turn that business and technology experience into AI solutions that reach production.",
     experience: [
       { when: '2025 – now', role: 'AI & E-Commerce CX Strategy Manager', org: 'LC Waikiki · Istanbul' },
       { when: '2021 – 2026', role: 'International E-Commerce Product Manager', org: 'LC Waikiki · marketplace integrations in 10+ countries; ran in parallel with the AI role from 2025' },
@@ -105,6 +107,8 @@ export const ui = {
     toolsLabel: 'Araçlar',
     tools: 'Claude · GPT · Nano Banana · Seedream · Eachlabs · Azure AI Foundry · Figma MCP · Node.js · n8n · Make.com',
     experienceTitle: 'Deneyim',
+    journey:
+      "Kariyerime kurumsal sistemler ve entegrasyonlarla başladım; ardından Sidney'de kendi e-ticaret girişimimi kurdum. LC Waikiki'de 10'dan fazla ülkede pazaryeri entegrasyonlarına ve Kazakistan'daki ilk mobil uygulamanın lansmanına liderlik ettim. Bugün bu iş ve teknoloji birikimini, canlıya çıkan yapay zekâ çözümlerine dönüştürüyorum.",
     experience: [
       { when: '2025 – bugün', role: 'Yapay Zekâ ve E-Ticaret Müşteri Deneyimi Strateji Yöneticisi', org: 'LC Waikiki · İstanbul' },
       { when: '2021 – 2026', role: 'Uluslararası E-Ticaret Ürün Yöneticisi', org: "LC Waikiki · 10'dan fazla ülkede pazaryeri entegrasyonları; 2025'ten itibaren AI rolüyle paralel" },

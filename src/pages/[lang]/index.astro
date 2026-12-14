@@ -107,6 +107,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <div class="wrap section" style="display: flex; flex-wrap: wrap; gap: 48px;">
       <h2 id="exp-h" class="section-title" style="flex: 1 1 260px;">{t.experienceTitle}</h2>
       <div style="flex: 999 1 600px; min-width: 0;">
+        <p style="margin: 0 0 40px; font-size: clamp(18px, 2vw, 21px); line-height: 1.55; color: var(--ink2); max-width: 40em;">{t.journey}</p>
         <ol style="margin: 0; padding: 0; list-style: none;">
           {t.experience.map((e) => (
             <li style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 24px 0; border-top: 1px solid var(--line);">
