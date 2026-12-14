@@ -1,0 +1,25 @@
+---
+// A stylised mannequin wearing a shirt; used in the project illustrations.
+interface Props { x: number; y: number; s?: number; shirt?: string; shirtDark?: string; pose?: 'stand' | 'hand-hip' | 'step'; }
+const { x, y, s = 1, shirt = '#C2AF92', shirtDark = '#9C8665', pose = 'stand' } = Astro.props;
+const skin = '#D8D2C8', skinEdge = '#B9B1A4', pants = '#363C48';
+const leftArm = pose === 'hand-hip' ? 'M-34 56 L-58 92 L-36 116' : 'M-34 56 L-50 120';
+const legs = pose === 'step'
+  ? 'M-28 142 L28 142 L34 226 L14 228 L2 166 L-8 222 L-30 220 Z'
+  : 'M-28 142 L28 142 L25 228 L6 228 L0 162 L-6 228 L-25 228 Z';
+---
+<g transform={`translate(${x} ${y}) scale(${s})`}>
+  <ellipse cx="0" cy="232" rx="40" ry="5" fill="#000" fill-opacity=".12" />
+  <path d={legs} fill={pants} />
+  <rect x="-27" y="226" width="20" height="6" rx="3" fill="#22262E" />
+  <rect x="7" y="226" width="20" height="6" rx="3" fill="#22262E" />
+  <path d={leftArm} stroke={skin} stroke-width="11" stroke-linecap="round" fill="none" />
+  <path d="M34 56 L50 120" stroke={skin} stroke-width="11" stroke-linecap="round" fill="none" />
+  <rect x="-7" y="36" width="14" height="16" rx="5" fill={skin} />
+  <ellipse cx="0" cy="22" rx="15" ry="18" fill={skin} stroke={skinEdge} stroke-width="1" />
+  <path d="M-36 54 Q0 42 36 54 L48 104 L36 108 L31 80 L31 144 L-31 144 L-31 80 L-36 108 L-48 104 Z" fill={shirt} />
+  <path d="M31 80 L31 144 L12 144 Q22 110 31 80 Z" fill={shirtDark} fill-opacity=".45" />
+  <path d="M-12 48 L0 62 L12 48" stroke={shirtDark} stroke-width="2" fill="none" />
+  <path d="M0 62 V144" stroke={shirtDark} stroke-width="1.5" />
+  {[76, 96, 116, 134].map((cy) => <circle cx="0" cy={cy} r="2" fill={shirtDark} />)}
+</g>
