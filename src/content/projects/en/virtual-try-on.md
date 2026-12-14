@@ -8,7 +8,7 @@ description: How Ersan Uysal led LC Waikiki's award-winning generative AI transf
 status: Production
 role: Initiator and lead
 year: "2026"
-stack: [Nano Banana, Seedream, Eachlabs]
+stack: [Nano Banana, Seedream, Eachlabs, n8n]
 outcome: Working model adopted by the studio team
 award: LC Waikiki internal award
 ---
@@ -22,8 +22,8 @@ Fashion e-commerce needs on-model imagery for every product. The traditional wor
 ### 1. Model and provider selection
 I evaluated image generation models against the same business need and chose **Nano Banana** and **Seedream** for their high output consistency, with **Eachlabs** as the model provider. Consistency was the deciding criterion: a product page is only useful if the garment in the image is the garment the customer receives.
 
-### 2. Repeatable workflows
-We moved image generation from one-off experiments to repeatable workflows that the studio can run.
+### 2. Batch production with n8n
+We moved image generation from one-off experiments to repeatable workflows. I built a batch image-generation workflow in **n8n** that calls **Nano Banana** through **Eachlabs**: using a reference environment and reference poses, it produces our own style shoots in bulk, so a whole set of products gets a consistent, on-brand look in one run.
 
 ### 3. Prompt engineering
 I developed prompt structures that keep each product's colour, fabric, fit and details, and produce output that meets e-commerce image standards.
@@ -41,7 +41,7 @@ Once the output quality was proven, I transferred the working model to the studi
     <div class="flow-row"><span class="step">Ship product to studio</span><span class="arrow" aria-hidden="true">→</span><span class="step">Model, crew, studio shoot</span><span class="arrow" aria-hidden="true">→</span><span class="step">E-commerce image</span></div>
   </div>
   <div><span class="mono accent">After</span>
-    <div class="flow-row"><span class="step">Product photo</span><span class="arrow" aria-hidden="true">→</span><span class="step key">AI generation · Nano Banana, Seedream</span><span class="arrow" aria-hidden="true">→</span><span class="step">Quality check</span><span class="arrow" aria-hidden="true">→</span><span class="step">E-commerce image</span></div>
+    <div class="flow-row"><span class="step">Product photo</span><span class="arrow" aria-hidden="true">→</span><span class="step">Batch runs in n8n · reference set &amp; poses</span><span class="arrow" aria-hidden="true">→</span><span class="step key">AI generation · Nano Banana, Seedream</span><span class="arrow" aria-hidden="true">→</span><span class="step">Quality check</span><span class="arrow" aria-hidden="true">→</span><span class="step">E-commerce image</span></div>
   </div>
 </div>
 
@@ -49,7 +49,7 @@ Once the output quality was proven, I transferred the working model to the studi
 
 - **Product fidelity.** Generative models can shift colour tone, fabric texture, patterns and fit. Model choice and prompt structure were built around keeping the product exact.
 - **Consistency across a collection.** Images in one collection need matching light, pose and style; models with consistent output were chosen for this reason.
-- **Scale.** The method had to work as a repeatable production workflow, not a series of experiments.
+- **Scale.** The method had to work as a repeatable production workflow, not a series of experiments. The n8n batch workflow, driven by a fixed reference environment and pose set, made bulk style shoots possible.
 
 ## Results
 

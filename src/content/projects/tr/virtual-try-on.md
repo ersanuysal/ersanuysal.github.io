@@ -8,7 +8,7 @@ description: Ersan Uysal'ın LC Waikiki'de e-ticaret stüdyo fotoğrafçılığ�
 status: Canlıda
 role: Başlatan ve yöneten
 year: "2026"
-stack: [Nano Banana, Seedream, Eachlabs]
+stack: [Nano Banana, Seedream, Eachlabs, n8n]
 outcome: Çalışma modeli stüdyo ekibi tarafından benimsendi
 award: LC Waikiki kurum içi ödülü
 ---
@@ -22,8 +22,8 @@ Moda e-ticaretinde her ürün için model üzerinde görsel gerekir. Geleneksel 
 ### 1. Model ve sağlayıcı seçimi
 Görsel üretim modellerini aynı iş ihtiyacı üzerinden değerlendirdim. Çıktı tutarlılıkları yüksek olduğu için **Nano Banana** ve **Seedream**'i seçtim; model sağlayıcısı olarak **Eachlabs**'ı kullandım. Belirleyici kriter tutarlılıktı: ürün sayfasındaki görsel, müşterinin teslim alacağı ürünle aynı olmalı.
 
-### 2. Tekrarlanabilir iş akışları
-Görsel üretimini tek tek denemelerden, stüdyonun kendi başına çalıştırabileceği tekrarlanabilir iş akışlarına taşıdık.
+### 2. n8n ile toplu üretim
+Görsel üretimini tek tek denemelerden tekrarlanabilir iş akışlarına taşıdık. **n8n** üzerinde, **Eachlabs** aracılığıyla **Nano Banana**'yı çağıran bir toplu görsel üretim akışı kurdum: referans ortam ve referans pozlar kullanarak kendi stil çekimlerimizi topluca üretiyor, böylece bir ürün grubunun tamamı tek seferde tutarlı ve markaya uygun bir görünüm kazanıyor.
 
 ### 3. Prompt mühendisliği
 Ürünün rengini, kumaşını, kalıbını ve detaylarını koruyan, e-ticaret görsel standartlarına uygun çıktı üreten prompt yapıları geliştirdim.
@@ -41,7 +41,7 @@ Görsel üretimini tek tek denemelerden, stüdyonun kendi başına çalıştıra
     <div class="flow-row"><span class="step">Ürünün stüdyoya sevkiyatı</span><span class="arrow" aria-hidden="true">→</span><span class="step">Manken, ekip, stüdyo çekimi</span><span class="arrow" aria-hidden="true">→</span><span class="step">E-ticaret görseli</span></div>
   </div>
   <div><span class="mono accent">Sonra</span>
-    <div class="flow-row"><span class="step">Ürün görseli</span><span class="arrow" aria-hidden="true">→</span><span class="step key">AI üretimi · Nano Banana, Seedream</span><span class="arrow" aria-hidden="true">→</span><span class="step">Kalite kontrolü</span><span class="arrow" aria-hidden="true">→</span><span class="step">E-ticaret görseli</span></div>
+    <div class="flow-row"><span class="step">Ürün görseli</span><span class="arrow" aria-hidden="true">→</span><span class="step">n8n ile toplu üretim · referans ortam ve pozlar</span><span class="arrow" aria-hidden="true">→</span><span class="step key">AI üretimi · Nano Banana, Seedream</span><span class="arrow" aria-hidden="true">→</span><span class="step">Kalite kontrolü</span><span class="arrow" aria-hidden="true">→</span><span class="step">E-ticaret görseli</span></div>
   </div>
 </div>
 
@@ -49,7 +49,7 @@ Görsel üretimini tek tek denemelerden, stüdyonun kendi başına çalıştıra
 
 - **Ürün sadakati.** Üretken modeller renk tonunu, kumaş dokusunu, desenleri ve kalıbı değiştirebilir. Model seçimi, prompt yapısı ve kontrol adımı ürünü birebir korumak üzerine kuruldu.
 - **Koleksiyon içinde tutarlılık.** Aynı koleksiyondaki görsellerde ışık, poz ve stil uyumlu olmalı; çıktısı tutarlı modeller bu nedenle seçildi.
-- **Ölçek.** Yöntemin denemeler dizisi olarak değil, tekrarlanabilir bir üretim akışı olarak çalışması gerekiyordu.
+- **Ölçek.** Yöntemin denemeler dizisi olarak değil, tekrarlanabilir bir üretim akışı olarak çalışması gerekiyordu. Sabit bir referans ortam ve poz setiyle çalışan n8n toplu üretim akışı, stil çekimlerinin topluca yapılmasını sağladı.
 
 ## Sonuçlar
 
