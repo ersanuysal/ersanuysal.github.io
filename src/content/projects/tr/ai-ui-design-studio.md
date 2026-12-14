@@ -1,6 +1,6 @@
 ---
 title: LCW AI UI Design Studio
-order: 2
+order: 3
 kicker: Agentic AI · Figma MCP
 summary: Yazılı bir talebi, LC Waikiki'nin kendi bileşenleriyle kurulmuş bir Figma ekranına dönüştüren ve sonucu kendisi kontrol eden bir AI ajanı. Claude ve GPT modelleri yan yana çalışıyor, her tasarımın maliyeti kaydediliyor.
 description: Ersan Uysal'ın geliştirdiği LCW AI UI Design Studio, yazılı taleplerden LC Waikiki bileşen kütüphanesi ve Figma MCP ile ekran tasarlayan bir agentic AI aracı.

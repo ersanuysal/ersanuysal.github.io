@@ -1,6 +1,6 @@
 ---
 title: CES Customer Feedback Analysis
-order: 4
+order: 5
 kicker: LLM analysis · Voice of the customer
 summary: Weekly survey comments are sorted into product-availability themes, mapped to the customer journey and turned into a management report, with the same rule set every week.
 description: Ersan Uysal built an AI analysis that turns LC Waikiki's weekly CES survey comments into a product-availability report mapped to the customer journey.

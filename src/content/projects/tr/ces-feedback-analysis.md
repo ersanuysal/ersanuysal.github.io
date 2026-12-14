@@ -1,6 +1,6 @@
 ---
 title: CES Müşteri Yorumları Analizi
-order: 4
+order: 5
 kicker: LLM analizi · Müşterinin sesi
 summary: Haftalık anketteki yorumlar ürün bulunurluğu temalarına ayrılıyor, müşteri yolculuğuna eşleniyor ve her hafta aynı kural setiyle bir yönetici raporuna dönüşüyor.
 description: Ersan Uysal'ın LC Waikiki'nin haftalık CES anket yorumlarını müşteri yolculuğuna eşlenmiş bir ürün bulunurluğu raporuna dönüştüren yapay zekâ analizi.

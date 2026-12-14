@@ -23,7 +23,7 @@ Moda e-ticaretinde her ürün için model üzerinde görsel gerekir. Geleneksel 
 Görsel üretim modellerini aynı iş ihtiyacı üzerinden değerlendirdim. Çıktı tutarlılıkları yüksek olduğu için **Nano Banana** ve **Seedream**'i seçtim; model sağlayıcısı olarak **Eachlabs**'ı kullandım. Belirleyici kriter tutarlılıktı: ürün sayfasındaki görsel, müşterinin teslim alacağı ürünle aynı olmalı.
 
 ### 2. n8n ile toplu üretim
-Görsel üretimini tek tek denemelerden tekrarlanabilir iş akışlarına taşıdık. **n8n** üzerinde, **Eachlabs** aracılığıyla **Nano Banana**'yı çağıran bir toplu görsel üretim akışı kurdum: referans ortam ve referans pozlar kullanarak kendi stil çekimlerimizi topluca üretiyor, böylece bir ürün grubunun tamamı tek seferde tutarlı ve markaya uygun bir görünüm kazanıyor.
+Görsel üretimini tek tek denemelerden tekrarlanabilir iş akışlarına taşıdık; kendi stil çekimlerimiz için **n8n** üzerinde kurduğum toplu üretim akışı da bunlardan biri ve [sonraki projede](../batch-style-shoots/) ayrıntılı anlatılıyor.
 
 ### 3. Prompt mühendisliği
 Ürünün rengini, kumaşını, kalıbını ve detaylarını koruyan, e-ticaret görsel standartlarına uygun çıktı üreten prompt yapıları geliştirdim.

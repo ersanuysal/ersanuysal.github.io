@@ -23,7 +23,7 @@ Fashion e-commerce needs on-model imagery for every product. The traditional wor
 I evaluated image generation models against the same business need and chose **Nano Banana** and **Seedream** for their high output consistency, with **Eachlabs** as the model provider. Consistency was the deciding criterion: a product page is only useful if the garment in the image is the garment the customer receives.
 
 ### 2. Batch production with n8n
-We moved image generation from one-off experiments to repeatable workflows. I built a batch image-generation workflow in **n8n** that calls **Nano Banana** through **Eachlabs**: using a reference environment and reference poses, it produces our own style shoots in bulk, so a whole set of products gets a consistent, on-brand look in one run.
+We moved image generation from one-off experiments to repeatable workflows, including a batch workflow in **n8n** for our own style shoots, described in the [next case study](../batch-style-shoots/).
 
 ### 3. Prompt engineering
 I developed prompt structures that keep each product's colour, fabric, fit and details, and produce output that meets e-commerce image standards.

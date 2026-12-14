@@ -21,16 +21,16 @@ export const ui = {
     eyebrow: 'AI Strategy & Transformation · LC Waikiki · Istanbul',
     headline: 'Turning AI Strategy into Real Business Value.',
     intro:
-      "I'm Ersan Uysal. For more than six years I've worked on international e-commerce products at LC Waikiki. Over the last year and a half I've built my work around AI: five AI solutions I developed, including the award-winning Virtual Try-On, are now in production, and I took each one from idea to launch myself.",
+      "I'm Ersan Uysal. For more than six years I've worked on international e-commerce products at LC Waikiki. Over the last year and a half I've built my work around AI: six AI solutions I developed, including the award-winning Virtual Try-On, are now in use, and I took each one from idea to launch myself.",
     stats: [
-      { value: '5', label: 'AI products I built or led, all in production' },
+      { value: '6', label: 'AI solutions I built or led, all in use' },
       { value: '2026', label: 'LC Waikiki internal award for the Virtual Try-On transformation' },
       { value: '17+', label: 'years in technology, from IT and integrations to e-commerce and AI' },
     ],
     featuredLabel: 'Featured · Award-winning project',
     readCase: 'Read the case study',
     projectsTitle: 'AI projects',
-    projectsIntro: 'Every project below is in production at LC Waikiki. I designed, built and shipped each one.',
+    projectsIntro: 'Every project below is in use at LC Waikiki. I designed, built and shipped each one.',
     capabilitiesTitle: 'Capabilities',
     capabilities: [
       { title: 'Strategy & leadership', items: ['AI strategy & use-case prioritisation', 'Enterprise AI transformation', 'AI product management', 'International e-commerce'] },
@@ -88,16 +88,16 @@ export const ui = {
     eyebrow: 'Yapay Zekâ Stratejisi ve Dönüşümü · LC Waikiki · İstanbul',
     headline: 'Yapay Zekâ Stratejisini Gerçek İş Değerine Dönüştürmek.',
     intro:
-      "Ben Ersan Uysal. 6 yılı aşkın süredir LC Waikiki'de uluslararası e-ticaret ürünleri üzerinde çalışıyorum. Son 1,5 yılda işimi yapay zekâ üzerine kurdum: ödüllü Virtual Try-On dahil geliştirdiğim beş AI çözümü bugün canlıda ve her birini fikirden yayına kadar kendim taşıdım.",
+      "Ben Ersan Uysal. 6 yılı aşkın süredir LC Waikiki'de uluslararası e-ticaret ürünleri üzerinde çalışıyorum. Son 1,5 yılda işimi yapay zekâ üzerine kurdum: ödüllü Virtual Try-On dahil geliştirdiğim altı AI çözümü bugün kullanımda ve her birini fikirden yayına kadar kendim taşıdım.",
     stats: [
-      { value: '5', label: 'geliştirdiğim veya yönettiğim, hepsi canlıda olan AI ürünü' },
+      { value: '6', label: 'geliştirdiğim veya yönettiğim, hepsi kullanımda olan AI çözümü' },
       { value: '2026', label: 'Virtual Try-On dönüşümü için LC Waikiki kurum içi ödülü' },
       { value: '17+', label: 'yıl teknoloji deneyimi: BT ve entegrasyondan e-ticaret ve yapay zekâya' },
     ],
     featuredLabel: 'Öne çıkan · Ödüllü proje',
     readCase: 'Proje detayını oku',
     projectsTitle: 'Yapay zekâ projeleri',
-    projectsIntro: "Aşağıdaki projelerin hepsi LC Waikiki'de canlıda. Her birini ben tasarladım, geliştirdim ve yayına aldım.",
+    projectsIntro: "Aşağıdaki projelerin hepsi LC Waikiki'de kullanımda. Her birini ben tasarladım, geliştirdim ve yayına aldım.",
     capabilitiesTitle: 'Yetkinlikler',
     capabilities: [
       { title: 'Strateji ve liderlik', items: ['AI stratejisi ve kullanım senaryosu önceliklendirme', 'Kurumsal yapay zekâ dönüşümü', 'AI ürün yönetimi', 'Uluslararası e-ticaret'] },

@@ -1,6 +1,6 @@
 ---
 title: Contract Text Monitoring
-order: 5
+order: 6
 kicker: AI-assisted compliance
 summary: Legal texts shown at checkout are collected, cleaned of personal data and compared line by line with every other place they appear, with fixed sections fingerprinted so any change is caught.
 description: Ersan Uysal built a system that monitors the legal texts shown at LC Waikiki's checkout for consistency and change, with personal data removed.

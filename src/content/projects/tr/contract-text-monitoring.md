@@ -1,6 +1,6 @@
 ---
 title: Sözleşme ve Yasal Metin Takibi
-order: 5
+order: 6
 kicker: Yapay zekâ destekli uyum
 summary: Ödeme adımında gösterilen yasal metinler toplanıyor, kişisel verilerden arındırılıyor ve sitenin diğer yerlerindeki karşılıklarıyla satır satır karşılaştırılıyor; sabit bölümlerin parmak izi alınarak her değişiklik yakalanıyor.
 description: Ersan Uysal'ın LC Waikiki ödeme adımındaki yasal metinlerin tutarlılığını ve değişimini, kişisel veriler ayıklanarak takip eden sistemi.

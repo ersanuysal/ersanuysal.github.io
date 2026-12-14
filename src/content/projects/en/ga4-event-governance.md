@@ -1,6 +1,6 @@
 ---
 title: GA4 Event Governance with AI
-order: 3
+order: 4
 kicker: LLM application · Production system
 summary: Business teams describe what they want to measure in plain language. Claude designs GA4 events against the company's event dictionary, validates them, and routes them through approval to IT.
 description: Ersan Uysal designed and built an LLM-powered GA4 event request and approval system at LC Waikiki, deployed on an internal server.

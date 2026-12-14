@@ -1,6 +1,6 @@
 ---
 title: Yapay Zekâ ile GA4 Event Yönetişimi
-order: 3
+order: 4
 kicker: LLM uygulaması · Canlı sistem
 summary: İş birimleri neyi ölçmek istediklerini serbest metinle yazıyor. Claude, şirketin event sözlüğüne göre GA4 event'lerini tasarlıyor, doğruluyor ve onay akışıyla IT'ye iletiyor.
 description: Ersan Uysal'ın LC Waikiki'de geliştirip iç sunucuda canlıya aldığı, LLM destekli GA4 event talep ve onay sistemi.
