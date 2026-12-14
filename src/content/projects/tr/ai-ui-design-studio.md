@@ -4,7 +4,7 @@ order: 2
 kicker: Agentic AI · Figma MCP
 summary: Yazılı bir talebi, LC Waikiki'nin kendi bileşenleriyle kurulmuş bir Figma ekranına dönüştüren ve sonucu kendisi kontrol eden bir AI ajanı. Claude ve GPT modelleri yan yana çalışıyor, her tasarımın maliyeti kaydediliyor.
 description: Ersan Uysal'ın geliştirdiği LCW AI UI Design Studio, yazılı taleplerden LC Waikiki bileşen kütüphanesi ve Figma MCP ile ekran tasarlayan bir agentic AI aracı.
-status: Production · UI ekibi kullanıyor
+status: Canlıda · UI ekibi kullanıyor
 role: Ürün sahibi ve geliştiren
 year: "2026"
 stack: [Claude, GPT, Figma MCP, Azure AI Foundry, Node.js, Express]

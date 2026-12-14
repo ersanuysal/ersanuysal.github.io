@@ -4,7 +4,7 @@ order: 5
 kicker: Yapay zekâ destekli uyum
 summary: Ödeme adımında gösterilen yasal metinler toplanıyor, kişisel verilerden arındırılıyor ve sitenin diğer yerlerindeki karşılıklarıyla satır satır karşılaştırılıyor; sabit bölümlerin parmak izi alınarak her değişiklik yakalanıyor.
 description: Ersan Uysal'ın LC Waikiki ödeme adımındaki yasal metinlerin tutarlılığını ve değişimini, kişisel veriler ayıklanarak takip eden sistemi.
-status: Production · İç sunucu
+status: Canlıda · İç sunucu
 role: Geliştiren
 year: "2026"
 stack: [Claude, SHA-256 parmak izi, Satır satır metin karşılaştırma]

@@ -4,7 +4,7 @@ order: 4
 kicker: LLM analizi · Müşterinin sesi
 summary: Haftalık anketteki yorumlar ürün bulunurluğu temalarına ayrılıyor, müşteri yolculuğuna eşleniyor ve her hafta aynı kural setiyle bir yönetici raporuna dönüşüyor.
 description: Ersan Uysal'ın LC Waikiki'nin haftalık CES anket yorumlarını müşteri yolculuğuna eşlenmiş bir ürün bulunurluğu raporuna dönüştüren yapay zekâ analizi.
-status: Production · İç sunucu
+status: Canlıda · İç sunucu
 role: Geliştiren
 year: "2026"
 stack: [Claude, Tekrar kullanılabilir kural seti (skill), Excel]

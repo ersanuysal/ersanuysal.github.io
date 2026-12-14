@@ -5,7 +5,7 @@ featured: true
 kicker: Ödüllü · Üretken görsel yapay zekâ
 summary: LC Waikiki'nin ürün görsellerinin üretken yapay zekâ ile dönüşümünü kendi inisiyatifimle başlattım ve yönettim; fiziksel ürün fotoğraflarından, ürünün rengini, kumaşını ve kalıbını koruyan model görselleri üretiliyor.
 description: Ersan Uysal'ın LC Waikiki'de e-ticaret stüdyo fotoğrafçılığını Virtual Try-On ile dönüştüren ödüllü üretken yapay zekâ projesi.
-status: Production
+status: Canlıda
 role: Başlatan ve yöneten
 year: "2026"
 stack: [Nano Banana, Seedream, Eachlabs]
@@ -25,7 +25,7 @@ Görsel üretim modellerini aynı iş ihtiyacı üzerinden değerlendirdim. Çı
 ### 2. Tekrarlanabilir iş akışları
 Görsel üretimini tek tek denemelerden, stüdyonun kendi başına çalıştırabileceği tekrarlanabilir iş akışlarına taşıdık.
 
-### 3. Prompt engineering
+### 3. Prompt mühendisliği
 Ürünün rengini, kumaşını, kalıbını ve detaylarını koruyan, e-ticaret görsel standartlarına uygun çıktı üreten prompt yapıları geliştirdim.
 
 ### 4. Kalite değerlendirme

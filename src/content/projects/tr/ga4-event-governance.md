@@ -4,7 +4,7 @@ order: 3
 kicker: LLM uygulaması · Canlı sistem
 summary: İş birimleri neyi ölçmek istediklerini serbest metinle yazıyor. Claude, şirketin event sözlüğüne göre GA4 event'lerini tasarlıyor, doğruluyor ve onay akışıyla IT'ye iletiyor.
 description: Ersan Uysal'ın LC Waikiki'de geliştirip iç sunucuda canlıya aldığı, LLM destekli GA4 event talep ve onay sistemi.
-status: Production · İç sunucu
+status: Canlıda · İç sunucu
 role: Geliştiren
 year: "2026"
 stack: [Claude Sonnet 5.5, Azure AI Foundry, Node.js, Express, ExcelJS, IIS]
