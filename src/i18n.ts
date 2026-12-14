@@ -127,7 +127,7 @@ export const ui = {
       { label: 'Ödül · 2026', title: 'LC Waikiki kurum içi ödülü', text: 'AI Virtual Try-On ve Stüdyo Dönüşümü projesi için.' },
       { label: 'Eğitim · 2026', title: "E-ticarette yapay zekâ", text: "Doğuş Üniversitesi, Sektör Kampüste programı: Virtual Try-On ve yapay zekâ destekli müşteri deneyimi." },
     ],
-    contactTitle: 'Canlıya çıkan yapay zekâyı konuşalım.',
+    contactTitle: 'Bir sonraki yapay zekâ projenizi birlikte konuşalım.',
     cvEn: 'CV · English (PDF)',
     cvTr: 'CV · Türkçe (PDF)',
     allProjects: 'Tüm projeler',
