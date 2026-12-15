@@ -3,7 +3,7 @@ import sitemap from '@astrojs/sitemap';
 
 // Change `site` once you have a domain (e.g. https://ersanuysal.com).
 export default defineConfig({
-  site: 'https://portfolio-aoe.pages.dev',
+  site: 'https://ersanuysal.github.io',
   trailingSlash: 'always',
   i18n: {
     defaultLocale: 'en',

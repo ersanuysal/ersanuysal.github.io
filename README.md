@@ -26,6 +26,9 @@ All interface text, experience, education and contact links are in `src/i18n.ts`
 
 ## Deploy
 
+**GitHub Pages (current):** the workflow in `.github/workflows/deploy.yml` builds and publishes the site on every push to `main`. One-time setup: the repository is named `ersanuysal.github.io`, and Settings › Pages › Source is set to *GitHub Actions*. Live at https://ersanuysal.github.io/
+
+
 **Cloudflare Pages (recommended):** push this folder to a GitHub repository, then in Cloudflare › Workers & Pages › Create › Pages › Connect to Git, pick the repository and set:
 
 - Build command: `npm run build`
