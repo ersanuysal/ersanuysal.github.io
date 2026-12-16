@@ -79,3 +79,12 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -.01em
 .viz .f-card { fill: var(--card); } .viz .f-band { fill: var(--band); } .viz .f-slot { fill: var(--slot); }
 .viz .f-acc { fill: var(--accent); } .viz .f-acc-soft { fill: var(--accent); fill-opacity: .12; }
 .viz .f-line { fill: var(--line); } .viz .f-muted { fill: var(--muted); }
+
+/* project card visual area: same height on every card so titles line up */
+.card-viz { margin: -32px -32px 8px; padding: 20px 24px; height: 260px; box-sizing: border-box; background: var(--band); border-radius: 16px 16px 0 0; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.card-viz > .viz { max-height: 100%; width: 100%; }
+.card-viz > div { width: 100%; }
+.viz-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; height: 100%; align-items: center; }
+.viz-pair img { width: 100%; height: auto; max-height: 100%; object-fit: contain; border-radius: 8px; border: 1px solid var(--line); background: #fff; }
+.viz-pair .viz-box { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px; }
+@media (max-width: 560px) { .card-viz { height: auto; } .viz-pair { grid-template-columns: 1fr; } }
