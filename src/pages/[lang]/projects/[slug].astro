@@ -48,14 +48,21 @@ const nextSlug = next.id.split('/')[1];
 
   {d.gallery?.length ? (
     <section class="wrap" aria-label={t.ariaGallery} style="padding-bottom: 80px;">
-      <h2 style="font-size: clamp(32px, 4vw, 40px); line-height: 1.1; margin-bottom: 8px;">{t.galleryTitle}</h2>
-      <p class="muted" style="margin: 0 0 28px; max-width: 44em;">{t.galleryIntro}</p>
+      <h2 style="font-size: clamp(32px, 4vw, 40px); line-height: 1.1; margin-bottom: 8px;">{d.galleryTitle ?? t.galleryTitle}</h2>
+      <p class="muted" style="margin: 0 0 28px; max-width: 44em;">{d.galleryIntro ?? t.galleryIntro}</p>
+      {d.galleryLayout === 'grid' ? (
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: 16px;">
+          {d.gallery.map((g) => (
+            <figure style="margin: 0;"><img src={g.src} alt={g.alt} loading="lazy" style="border-radius: 12px; width: 100%; aspect-ratio: 3 / 4; object-fit: cover;" />{g.caption && <figcaption class="muted" style="margin-top: 8px; font-size: 13px;">{g.caption}</figcaption>}</figure>
+          ))}
+        </div>
+      ) : (
       <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch;">
         <div class="card" style="flex: 1 1 340px; min-width: 0; padding: 20px; background: var(--band);">
           <p class="mono muted" style="margin: 0 0 14px;">{t.galleryInput}</p>
           <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
             {d.gallery.filter((g) => g.kind !== 'output').map((g) => (
-              <figure style="margin: 0;"><img src={g.src} alt={g.alt} loading="lazy" style="border-radius: 10px; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: #fff;" /><figcaption class="muted" style="margin-top: 8px; font-size: 13px;">{g.caption}</figcaption></figure>
+              <figure style="margin: 0;"><img src={g.src} alt={g.alt} loading="lazy" style="border-radius: 10px; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: #fff;" />{g.caption && <figcaption class="muted" style="margin-top: 8px; font-size: 13px;">{g.caption}</figcaption>}</figure>
             ))}
           </div>
         </div>
@@ -68,6 +75,7 @@ const nextSlug = next.id.split('/')[1];
           </div>
         </div>
       </div>
+      )}
     </section>
   ) : null}
 

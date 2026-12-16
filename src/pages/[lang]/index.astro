@@ -68,7 +68,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <div class="grid-2">
         {rest.map((p) => (
           <a class="card reveal" href={`/${lang}/projects/${slug(p.id)}/`} style="display: flex; flex-direction: column; gap: 16px; padding: 32px; min-height: 300px;">
-            <div style="margin: -32px -32px 8px; padding: 20px 24px; background: var(--band); border-radius: 16px 16px 0 0; border-bottom: 1px solid var(--line);"><ProjectVisual slug={slug(p.id)} lang={lang} /></div>
+            <div style="margin: -32px -32px 8px; padding: 20px 24px; background: var(--band); border-radius: 16px 16px 0 0; border-bottom: 1px solid var(--line);">{p.data.galleryLayout === 'grid' && p.data.gallery?.length ? (
+              <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;">{p.data.gallery.slice(0, 4).map((g) => <img src={g.src} alt={g.alt} loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 8px;" />)}</div>
+            ) : <ProjectVisual slug={slug(p.id)} lang={lang} />}</div>
             <div style="display: flex; justify-content: space-between; gap: 12px;"><span class="mono muted">{pad(p.data.order)}</span><span class="mono accent">{p.data.status}</span></div>
             <h3 style="font-size: 32px; line-height: 1.1;">{p.data.title}</h3>
             <p style="margin: 0; color: var(--ink2); font-size: 16px;">{p.data.summary}</p>

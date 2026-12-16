@@ -9,6 +9,18 @@ role: Designer and builder of the workflow
 year: "2026"
 stack: [n8n, Nano Banana, Eachlabs]
 outcome: Style shoots produced in bulk with a consistent look
+galleryLayout: grid
+galleryTitle: "Real outputs"
+galleryIntro: "One batch, one look: style shoot images generated with the n8n workflow, each product in a consistent setting, light and mood."
+gallery:
+  - { kind: output, src: /images/batch/style-01.jpg, alt: "Model in a light blue shirt and navy midi skirt leaning against a concrete wall on a wooden terrace" }
+  - { kind: output, src: /images/batch/style-02.jpg, alt: "Model in a light blue shirt and white trousers seated on a bench by a large window" }
+  - { kind: output, src: /images/batch/style-03.jpg, alt: "Model in a striped blue shirt and light jeans standing in a travertine interior" }
+  - { kind: output, src: /images/batch/style-04.jpg, alt: "Model in a light blue shirt with tie sleeves and beige trousers standing by a window" }
+  - { kind: output, src: /images/batch/style-05.jpg, alt: "Model in a light blue T-shirt and denim mini skirt posing by a wooden door" }
+  - { kind: output, src: /images/batch/style-06.jpg, alt: "Model in a white printed T-shirt and green trousers leaning against a concrete wall" }
+  - { kind: output, src: /images/batch/style-07.jpg, alt: "Model in a cream shirt and white shorts standing in a window frame with a field behind" }
+  - { kind: output, src: /images/batch/style-08.jpg, alt: "Model in a white T-shirt and flared jeans standing by a large window with greenery" }
 ---
 
 ## The problem

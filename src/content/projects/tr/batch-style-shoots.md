@@ -9,6 +9,18 @@ role: İş akışını tasarlayan ve kuran
 year: "2026"
 stack: [n8n, Nano Banana, Eachlabs]
 outcome: Stil çekimleri tutarlı bir görünümle topluca üretiliyor
+galleryLayout: grid
+galleryTitle: "Gerçek çıktılar"
+galleryIntro: "Tek parti, tek görünüm: n8n akışıyla üretilen stil çekimi görselleri; her ürün tutarlı bir ortam, ışık ve atmosferde."
+gallery:
+  - { kind: output, src: /images/batch/style-01.jpg, alt: "Açık mavi gömlek ve lacivert midi etekli model, ahşap terasta beton duvara yaslanmış" }
+  - { kind: output, src: /images/batch/style-02.jpg, alt: "Açık mavi gömlek ve beyaz pantolonlu model, büyük pencere önündeki bankta oturuyor" }
+  - { kind: output, src: /images/batch/style-03.jpg, alt: "Mavi çizgili gömlek ve açık renk kot pantolonlu model, traverten iç mekânda ayakta" }
+  - { kind: output, src: /images/batch/style-04.jpg, alt: "Kolları bağcıklı açık mavi gömlek ve bej pantolonlu model, pencere önünde ayakta" }
+  - { kind: output, src: /images/batch/style-05.jpg, alt: "Açık mavi tişört ve kot mini etekli model, ahşap kapının önünde poz veriyor" }
+  - { kind: output, src: /images/batch/style-06.jpg, alt: "Beyaz baskılı tişört ve yeşil pantolonlu model, beton duvara yaslanmış" }
+  - { kind: output, src: /images/batch/style-07.jpg, alt: "Krem gömlek ve beyaz şortlu model, arkasında tarla görünen pencere çerçevesinde" }
+  - { kind: output, src: /images/batch/style-08.jpg, alt: "Beyaz tişört ve ispanyol paça kot pantolonlu model, yeşillik görünen büyük pencere önünde" }
 ---
 
 ## Problem
