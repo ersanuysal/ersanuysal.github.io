@@ -24,6 +24,8 @@ const { Content, headings } = await render(entry);
 const d = entry.data;
 const toc = headings.filter((h) => h.depth === 2);
 const nextSlug = next.id.split('/')[1];
+const screensTop = d.galleryLayout === 'screens' && d.gallery?.length ? d.gallery[0] : null;
+const galleryItems = screensTop ? d.gallery!.slice(1) : d.gallery ?? [];
 ---
 <Base lang={lang} title={`${d.title} – Ersan Uysal`} description={d.description} path={`projects/${Astro.params.slug}/`} ogType="article">
   <section class="wrap" style="padding-block: 56px 48px;">
@@ -41,24 +43,33 @@ const nextSlug = next.id.split('/')[1];
 
   <section class="wrap" style="padding-bottom: 72px;">
     <figure class="card" style="margin: 0; padding: clamp(16px, 3vw, 40px); background: var(--card);">
-      <ProjectVisual slug={Astro.params.slug} lang={lang} />
-      <figcaption class="muted" style="margin-top: 16px; font-size: 13px;">{t.illustration}</figcaption>
+      {screensTop ? (
+        <>
+          <img src={screensTop.src} alt={screensTop.alt} style="width: 100%; border-radius: 10px; border: 1px solid var(--line);" />
+          <figcaption class="muted" style="margin-top: 16px; font-size: 14px;">{screensTop.caption} {d.galleryIntro}</figcaption>
+        </>
+      ) : (
+        <>
+          <ProjectVisual slug={Astro.params.slug} lang={lang} />
+          <figcaption class="muted" style="margin-top: 16px; font-size: 13px;">{t.illustration}</figcaption>
+        </>
+      )}
     </figure>
   </section>
 
-  {d.gallery?.length ? (
+  {galleryItems.length ? (
     <section class="wrap" aria-label={t.ariaGallery} style="padding-bottom: 80px;">
       <h2 style="font-size: clamp(32px, 4vw, 40px); line-height: 1.1; margin-bottom: 8px;">{d.galleryTitle ?? t.galleryTitle}</h2>
       <p class="muted" style="margin: 0 0 28px; max-width: 44em;">{d.galleryIntro ?? t.galleryIntro}</p>
       {d.galleryLayout === 'screens' ? (
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(520px, 100%), 1fr)); gap: 20px;">
-          {d.gallery.map((g) => (
+          {galleryItems.map((g) => (
             <figure class="card" style="margin: 0; padding: 12px;"><img src={g.src} alt={g.alt} loading="lazy" style="border-radius: 10px; width: 100%; border: 1px solid var(--line);" />{g.caption && <figcaption class="muted" style="margin: 12px 4px 4px; font-size: 14px;">{g.caption}</figcaption>}</figure>
           ))}
         </div>
       ) : d.galleryLayout === 'grid' ? (
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: 16px;">
-          {d.gallery.map((g) => (
+          {galleryItems.map((g) => (
             <figure style="margin: 0;"><img src={g.src} alt={g.alt} loading="lazy" style="border-radius: 12px; width: 100%; aspect-ratio: 3 / 4; object-fit: cover;" />{g.caption && <figcaption class="muted" style="margin-top: 8px; font-size: 13px;">{g.caption}</figcaption>}</figure>
           ))}
         </div>
@@ -67,7 +78,7 @@ const nextSlug = next.id.split('/')[1];
         <div class="card" style="flex: 1 1 340px; min-width: 0; padding: 20px; background: var(--band);">
           <p class="mono muted" style="margin: 0 0 14px;">{t.galleryInput}</p>
           <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
-            {d.gallery.filter((g) => g.kind !== 'output').map((g) => (
+            {galleryItems.filter((g) => g.kind !== 'output').map((g) => (
               <figure style="margin: 0;"><img src={g.src} alt={g.alt} loading="lazy" style="border-radius: 10px; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: #fff;" />{g.caption && <figcaption class="muted" style="margin-top: 8px; font-size: 13px;">{g.caption}</figcaption>}</figure>
             ))}
           </div>
@@ -75,7 +86,7 @@ const nextSlug = next.id.split('/')[1];
         <div class="card" style="flex: 2 1 560px; min-width: 0; padding: 20px; border-color: var(--accent);">
           <p class="mono accent" style="margin: 0 0 14px;">{t.galleryOutput}</p>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 12px;">
-            {d.gallery.filter((g) => g.kind === 'output').map((g) => (
+            {galleryItems.filter((g) => g.kind === 'output').map((g) => (
               <figure style="margin: 0;"><img src={g.src} alt={g.alt} loading="lazy" style="border-radius: 10px; width: 100%; aspect-ratio: 4 / 3; object-fit: cover;" /><figcaption class="muted" style="margin-top: 8px; font-size: 13px;">{g.caption}</figcaption></figure>
             ))}
           </div>
