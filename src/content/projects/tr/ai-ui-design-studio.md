@@ -9,6 +9,11 @@ role: Ürün sahibi ve geliştiren
 year: "2026"
 stack: [Claude, GPT, Figma MCP, Azure AI Foundry, Node.js, Express]
 outcome: UI/UX ekibi tarafından kullanılıyor
+galleryLayout: screens
+galleryTitle: "Gerçek araç"
+galleryIntro: "Çalışan araçtan ekranlar; demo verisiyle gösteriliyor: şirket dosya adları, maliyetler ve hesap bilgileri değiştirildi."
+gallery:
+  - { src: /images/design-studio/panel.webp, alt: "Solda bileşen kütüphanesi, sağda talep geçmişi bulunan LCW AI UI Design Studio web paneli; demo verisi", caption: "Web paneli: tasarımcı talebini yazıyor, modeli ve hedef dosyayı seçiyor; biten her tasarım Figma’da açılıyor." }
 ---
 
 ## Problem

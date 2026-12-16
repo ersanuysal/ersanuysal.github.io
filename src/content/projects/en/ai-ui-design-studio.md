@@ -9,6 +9,11 @@ role: Product owner and developer
 year: "2026"
 stack: [Claude, GPT, Figma MCP, Azure AI Foundry, Node.js, Express]
 outcome: Used by the UI/UX team
+galleryLayout: screens
+galleryTitle: "The real tool"
+galleryIntro: "Screens from the working tool, shown with demo data: company file names, costs and account details are replaced."
+gallery:
+  - { src: /images/design-studio/panel.webp, alt: "LCW AI UI Design Studio web panel with a component library on the left and a request history on the right; demo data", caption: "Web panel: the designer writes a request, picks the model and the target file; each finished design opens in Figma." }
 ---
 
 ## The problem

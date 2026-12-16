@@ -19,7 +19,7 @@ const projects = defineCollection({
     stack: z.array(z.string()),
     outcome: z.string().optional(),
     award: z.string().optional(),
-    galleryLayout: z.enum(['pair', 'grid']).default('pair'),
+    galleryLayout: z.enum(['pair', 'grid', 'screens']).default('pair'),
     galleryTitle: z.string().optional(),
     galleryIntro: z.string().optional(),
     gallery: z.array(z.object({ src: z.string(), alt: z.string(), caption: z.string().optional(), kind: z.enum(['input', 'output']).optional() })).optional(),
