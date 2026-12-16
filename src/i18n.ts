@@ -77,6 +77,10 @@ export const ui = {
     illustration: 'Illustration: explains the approach, not a screenshot or real output',
     ariaToc: 'On this page',
     ariaGallery: 'Gallery',
+    galleryTitle: 'Real example',
+    galleryIntro: 'Product photos go in; the AI produces on-model images of the same products, keeping colour, fabric and fit.',
+    galleryInput: 'Input · product photos',
+    galleryOutput: 'Output · AI on-model images',
   },
   tr: {
     metaTitle: 'Ersan Uysal – Yapay Zekâ Stratejisi ve Dönüşümü',
@@ -145,6 +149,10 @@ export const ui = {
     illustration: 'Açıklayıcı çizim: yaklaşımı anlatır, ekran görüntüsü ya da gerçek çıktı değildir',
     ariaToc: 'Bu sayfada',
     ariaGallery: 'Galeri',
+    galleryTitle: 'Gerçek örnek',
+    galleryIntro: 'Ürün fotoğrafları giriyor; yapay zekâ aynı ürünleri renk, kumaş ve kalıbı koruyarak model üzerinde gösteren görseller üretiyor.',
+    galleryInput: 'Girdi · ürün fotoğrafları',
+    galleryOutput: 'Çıktı · yapay zekâ ile model görselleri',
   },
 } as const;
 

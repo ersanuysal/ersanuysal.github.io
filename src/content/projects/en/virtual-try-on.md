@@ -11,6 +11,11 @@ year: "2026"
 stack: [Nano Banana, Seedream, Eachlabs, n8n]
 outcome: Working model adopted by the studio team
 award: LC Waikiki internal award
+gallery:
+  - { kind: input, src: /images/vto/input-set.jpg, alt: "Product photo of a light grey half-zip sweatshirt and charcoal joggers laid flat", caption: "Input · product photo, sweatshirt and joggers" }
+  - { kind: input, src: /images/vto/input-sneakers.jpg, alt: "Product photo of white and navy sneakers", caption: "Input · product photo, sneakers" }
+  - { kind: output, src: /images/vto/output-front.jpg, alt: "AI-generated on-model image: the same sweatshirt, joggers and sneakers worn by a model, front pose", caption: "Output · AI on-model image, front pose" }
+  - { kind: output, src: /images/vto/output-walking.jpg, alt: "AI-generated on-model image: the same outfit worn by a model, walking pose", caption: "Output · AI on-model image, walking pose" }
 ---
 
 ## The problem

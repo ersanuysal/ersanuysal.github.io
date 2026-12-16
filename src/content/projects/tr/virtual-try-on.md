@@ -11,6 +11,11 @@ year: "2026"
 stack: [Nano Banana, Seedream, Eachlabs, n8n]
 outcome: Çalışma modeli stüdyo ekibi tarafından benimsendi
 award: LC Waikiki kurum içi ödülü
+gallery:
+  - { kind: input, src: /images/vto/input-set.jpg, alt: "Açık gri yarım fermuarlı sweatshirt ve antrasit eşofman altının düz ürün fotoğrafı", caption: "Girdi · ürün fotoğrafı, sweatshirt ve eşofman altı" }
+  - { kind: input, src: /images/vto/input-sneakers.jpg, alt: "Beyaz ve lacivert spor ayakkabının ürün fotoğrafı", caption: "Girdi · ürün fotoğrafı, spor ayakkabı" }
+  - { kind: output, src: /images/vto/output-front.jpg, alt: "Yapay zekâ ile üretilmiş model görseli: aynı sweatshirt, eşofman altı ve ayakkabı bir model üzerinde, önden poz", caption: "Çıktı · yapay zekâ ile model görseli, önden poz" }
+  - { kind: output, src: /images/vto/output-walking.jpg, alt: "Yapay zekâ ile üretilmiş model görseli: aynı kombin bir model üzerinde, yürüme pozu", caption: "Çıktı · yapay zekâ ile model görseli, yürüme pozu" }
 ---
 
 ## Problem

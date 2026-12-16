@@ -34,11 +34,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
   <section class="wrap reveal" aria-labelledby="featured" style="padding-bottom: 112px;">
     <div class="card" style="display: flex; flex-wrap: wrap; overflow: hidden; border-radius: 20px;">
       <div style="flex: 1 1 480px; min-width: 0; background: var(--band); padding: 40px; display: flex; flex-direction: column; justify-content: center; gap: 28px;">
-        {featured.data.gallery?.length ? (
-          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
-            {featured.data.gallery.slice(0, 2).map((g) => (
-              <figure style="margin: 0;"><img src={g.src} alt={g.alt} loading="lazy" style="border-radius: 12px; aspect-ratio: 3 / 4; object-fit: cover; width: 100%;" /><figcaption class="mono muted" style="margin-top: 8px;">{g.caption}</figcaption></figure>
-            ))}
+        {featured.data.gallery?.some((g) => g.kind === 'output') ? (
+          <div style="display: grid; grid-template-columns: minmax(0, 2fr) auto minmax(0, 3fr); gap: 12px; align-items: center;">
+            {(() => { const i = featured.data.gallery!.find((g) => g.kind !== 'output')!; return <figure style="margin: 0;"><img src={i.src} alt={i.alt} loading="lazy" style="border-radius: 12px; aspect-ratio: 3 / 4; object-fit: cover; width: 100%; background: #fff;" /><figcaption class="mono muted" style="margin-top: 8px;">{t.galleryInput.split(' · ')[0]}</figcaption></figure>; })()}
+            <span aria-hidden="true" class="accent" style="font-size: 24px;">→</span>
+            {(() => { const o = featured.data.gallery!.find((g) => g.kind === 'output')!; return <figure style="margin: 0;"><img src={o.src} alt={o.alt} loading="lazy" style="border-radius: 12px; aspect-ratio: 3 / 4; object-fit: cover; width: 100%;" /><figcaption class="mono accent" style="margin-top: 8px;">{t.galleryOutput.split(' · ')[0]}</figcaption></figure>; })()}
           </div>
         ) : (
           <ProjectVisual slug={slug(featured.id)} lang={lang} />
